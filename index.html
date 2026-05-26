@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네이버 투명위젯 5개 이미지맵 에디터</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans KR",sans-serif;background:#f6f7fb;color:#263244}.wrap{max-width:1400px;margin:auto;padding:22px}h1{margin:0 0 6px;font-size:28px}.desc{margin:0 0 16px;color:#64748b;line-height:1.5}.grid{display:grid;grid-template-columns:420px 1fr;gap:18px}.card{background:white;border:1px solid #dbe4f0;border-radius:18px;box-shadow:0 12px 34px rgba(15,23,42,.08);overflow:hidden}.head{padding:10px 14px;background:#eaf2ff;border-bottom:1px solid #dbe4f0;color:#2563eb;font-weight:900}.body{padding:14px}.section{border-bottom:1px solid #e2e8f0}.section:last-child{border-bottom:0}label{display:block;margin:10px 0 6px;font-size:13px;font-weight:800;color:#334155}input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:9px 10px;font-size:14px;font-family:inherit}textarea{min-height:160px;font-family:Consolas,monospace;line-height:1.5}.code{background:#0f172a;color:#e2e8f0;border:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.tab{border:1px solid #f9a8d4;background:#fce7f3;color:#be185d;border-radius:12px;padding:9px 5px;font-weight:900;cursor:pointer}.tab.on{background:#ec4899;color:#fff}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{border:0;border-radius:12px;padding:10px 12px;font-weight:900;cursor:pointer}.blue{background:#2563eb;color:white}.soft{background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe}.pink{background:#fce7f3;color:#be185d;border:1px solid #fbcfe8}.white{background:white;color:#475569;border:1px solid #cbd5e1}.red{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}.tip{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:11px 12px;font-size:13px;line-height:1.55;margin-bottom:12px}.small{font-size:12px;color:#64748b;line-height:1.5}.widgetbox{border:1px solid #f8cfe0;border-radius:14px;padding:10px;margin-top:10px}.widgetbox.on{border-color:#ec4899;box-shadow:0 0 0 3px rgba(236,72,153,.15)}.editor{position:sticky;top:14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:#f8fafc;border-bottom:1px solid #dbe4f0}.toolbar input,.toolbar select{width:auto;min-width:120px;padding:6px 8px}.canvasWrap{height:650px;overflow:auto;background:linear-gradient(45deg,#e2e8f0 25%,transparent 25%),linear-gradient(-45deg,#e2e8f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e2e8f0 75%),linear-gradient(-45deg,transparent 75%,#e2e8f0 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;padding:20px}#stage{position:relative;width:170px;height:600px;background:rgba(255,255,255,.75);border:2px solid #94a3b8;transform-origin:top left;user-select:none;overflow:hidden}#mainImg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:none}.area{position:absolute;border:2px solid #2563eb;background:rgba(37,99,235,.16);color:#1d4ed8;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:move;z-index:5}.area.on{border-color:#ec4899;background:rgba(236,72,153,.18);color:#be185d;outline:2px dashed rgba(236,72,153,.8);outline-offset:2px}.handle{position:absolute;right:-7px;bottom:-7px;width:16px;height:16px;border-radius:50%;background:#0ea5e9;border:2px solid white;cursor:nwse-resize}.status{padding:9px 12px;background:#f8fafc;border-top:1px solid #dbe4f0;color:#475569;font-size:12px;font-weight:800}.list{max-height:300px;overflow:auto}.item{border:1px solid #e2e8f0;border-radius:12px;padding:9px;margin-top:8px;cursor:pointer}.item.on{border-color:#ec4899;box-shadow:0 0 0 3px rgba(236,72,153,.14)}@media(max-width:1000px){.grid{grid-template-columns:1fr}.editor{position:static}}
+
+.skinPreviewWrap{height:260px;overflow:auto;background:#eef2f7;border:1px solid #dbe4f0;border-radius:14px;padding:12px;margin-top:10px}
+#skinStage{position:relative;width:1920px;height:700px;background:#fff;border:1px solid #cbd5e1;transform-origin:top left;transform:scale(.28)}
+#skinImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.skinWidgetGuide{position:absolute;top:80px;width:170px;height:600px;border:2px dashed rgba(236,72,153,.75);background:rgba(236,72,153,.08);z-index:2}
+.skinWidgetGuide span{position:absolute;top:6px;left:6px;background:white;color:#be185d;border:1px solid #f9a8d4;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:900}
+
+
+.skinWidgetGuide{cursor:pointer;pointer-events:auto}
+.skinWidgetGuide.active{border:4px solid rgba(37,99,235,.95)!important;background:rgba(37,99,235,.13)!important;box-shadow:0 0 0 4px rgba(37,99,235,.18)}
+.skinWidgetGuide.active span{background:#2563eb!important;color:white!important;border-color:#2563eb!important}
+
+.skinPreviewWrap.compact{height:150px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>네이버 투명위젯 5개 이미지맵 에디터</h1>
+<p class="desc">선택영역은 자동으로 표시되지 않습니다. 오른쪽 미리보기에서 드래그하면 좌표가 생성됩니다. 기본 참고 좌표는 <b>coords="1,400,169,530"</b>입니다. 왼쪽 스킨 위젯 번호를 누르면 해당 영역이 오른쪽 미리보기에 잘려서 표시됩니다.</p>
+<div class="grid">
+<div class="card">
+  
+  <div class="section"><div class="head">0. 스킨 이미지 첨부 1920×700</div><div class="body">
+    <div class="tip">블로그 스킨배경 이미지를 업로드하면 1920×700 기준으로 축소 미리보기합니다. 아래 분홍 점선은 투명위젯 5개가 올라갈 위치입니다. 번호 영역을 클릭하면 오른쪽 미리보기에서 해당 위젯을 바로 편집할 수 있습니다.</div>
+    <label>스킨 이미지 파일첨부</label>
+    <input id="skinUpload" type="file" accept="image/*">
+    <label>또는 스킨 이미지 주소</label>
+    <input id="skinUrl" placeholder="https://postfiles.pstatic.net/.../스킨배경.png">
+    <div class="btns">
+      <button class="btn soft" id="loadSkinUrl">스킨 주소 불러오기</button>
+      <button class="btn white" id="clearSkin">스킨 이미지 제거</button>
+    </div>
+    <div class="two">
+      <div><label>스킨 가로</label><input value="1920" readonly></div>
+      <div><label>스킨 세로</label><input value="700" readonly></div>
+    </div>
+    <div class="btns"><button class="btn white" id="toggleSkinPreview" type="button">스킨 미리보기 접기/펼치기</button><button class="btn soft" id="saveSkinLayout" type="button">배치 이미지 저장</button></div>
+    <div class="skinPreviewWrap" id="skinPreviewWrap">
+      <div id="skinStage">
+        <img id="skinImg" alt="스킨 이미지">
+        <div class="skinWidgetGuide" data-guide="1"><span>1번</span></div>
+        <div class="skinWidgetGuide" data-guide="2"><span>2번</span></div>
+        <div class="skinWidgetGuide" data-guide="3"><span>3번</span></div>
+        <div class="skinWidgetGuide" data-guide="4"><span>4번</span></div>
+        <div class="skinWidgetGuide" data-guide="5"><span>5번</span></div>
+      </div>
+    </div>
+    
+    <div class="two">
+      <div><label>위젯 전체 시작 X 위치</label><input id="guideStartX" type="number" value="477"></div>
+      <div><label>위젯 Y 위치</label><input id="guideY" type="number" value="80"></div>
+    </div>
+    <div class="two">
+      <div><label>위젯 사이 간격</label><input id="guideGap" type="number" value="17"></div>
+      <div><label>위젯 크기</label><input value="170×600" readonly></div>
+    </div>
+    <div class="btns">
+      <button class="btn pink" id="moveLeft10" type="button">왼쪽 10px</button>
+      <button class="btn pink" id="moveRight10" type="button">오른쪽 10px</button>
+      <button class="btn soft" id="applyGuidePos" type="button">위젯 위치 적용</button>
+    </div>
+    <p class="small">기준값: 스킨 1920×700 / 투명위젯 170×600 / Y=80 / 1번 X=477. 시작 X 값을 바꾸면 5개 위젯이 전체적으로 함께 이동합니다. 스킨 위젯 번호를 클릭하면 해당 위치의 스킨 일부가 오른쪽 미리보기에 그대로 잘려서 표시되고, 그 위에서 선택영역을 지정할 수 있습니다. 현재 배치 상태는 PNG 이미지로 저장할 수 있습니다.</p>
+
+  </div></div>
+
+  <div class="section"><div class="head">1. 투명위젯 5개 추가</div><div class="body">
+    <div class="tip">네이버 블로그에 170×600 투명 위젯 샘플 이미지를 업로드한 뒤 이미지 주소를 넣어 사용하세요.</div>
+    <div class="tabs" id="tabs"></div>
+    <label>공통 투명위젯 이미지주소</label><input id="commonImg" placeholder="https://postfiles.pstatic.net/.../투명위젯_170x600.png">
+    <div class="btns"><button class="btn pink" id="applyCommon">5개에 이미지주소 적용</button><button class="btn soft" id="makeFive">투명위젯 5개 기본 생성</button><button class="btn white" id="resetFiveAreas">5개 선택영역 비우기</button></div>
+    <div id="widgetForms"></div>
+  </div></div>
+  <div class="section"><div class="head">2. 선택 영역 수정</div><div class="body">
+    <label>영역 이름</label><input id="alt" placeholder="예: 유튜브">
+    <label>링크연결주소</label><input id="href" placeholder="https://...">
+    <div class="two"><div><label>X1</label><input id="x1" type="number"></div><div><label>Y1</label><input id="y1" type="number"></div></div>
+    <div class="two"><div><label>X2</label><input id="x2" type="number"></div><div><label>Y2</label><input id="y2" type="number"></div></div>
+    <div class="two"><div><label>W</label><input id="w" type="number" readonly></div><div><label>H</label><input id="h" type="number" readonly></div></div>
+    <div class="btns"><button class="btn blue" id="update">수정 적용</button><button class="btn soft" id="defaultCoord">기본 좌표로</button><button class="btn red" id="del">선택 삭제</button></div>
+  </div></div>
+  <div class="section"><div class="head">3. 영역 목록</div><div class="body"><div id="areaList" class="list"></div></div></div>
+  <div class="section"><div class="head">4. 저장 / 불러오기</div><div class="body">
+    <div class="btns"><button class="btn soft" id="save">작업 저장</button><button class="btn white" id="loadBtn">작업 불러오기</button><input id="loadFile" type="file" accept=".json" style="display:none"><button class="btn red" id="reset">초기화</button></div>
+  </div></div>
+</div>
+<div class="card editor">
+  <div class="head">5. 선택 위젯 실제 스킨 미리보기 / 마우스 영역 그리기</div>
+  <div class="toolbar">
+    <label>위젯 <select id="activeSel"></select></label>
+    <label>줌 <select id="zoom"><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+    <label>map <input id="mapName" value="transparentWidget"></label>
+    <button class="btn soft" id="copyActive">선택 위젯 복사</button><button class="btn blue" id="copyAll">전체 복사</button>
+  </div>
+  <div class="canvasWrap"><div id="stage"><img id="mainImg"><div id="layer"></div></div></div>
+  <div class="status" id="status"></div>
+  <div class="section"><div class="head">6. 네이버용 HTML</div><div class="body">
+    <label>선택 위젯 HTML</label><textarea id="activeCode" class="code" readonly></textarea>
+    <label>전체 위젯 HTML</label><textarea id="allCode" class="code" readonly></textarea>
+    <label>선택 위젯 area 코드</label><textarea id="areaCode" class="code" style="min-height:90px" readonly></textarea>
+  </div></div>
+</div>
+</div>
+</div>
+<script>
+const DEF={x1:1,y1:400,x2:169,y2:530};
+const S={active:1,selected:null,widgets:[],drawing:null,drag:null,resize:null,skin:"",guideStartX:477,guideY:80,guideGap:17};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const uid=()=>Date.now()+Math.floor(Math.random()*999999);
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+
+function setSkin(src){S.skin=src||"";let img=$("skinImg");if(!img)return;if(S.skin){img.src=S.skin;img.style.display="block";img.onload=()=>{applyGuide();cropSkinToPreview(S.active);};}else{img.src="";img.style.display="none";showImg();}}
+
+function applyGuide(){
+  S.guideStartX=Number($("guideStartX")&&$("guideStartX").value||477);
+  S.guideY=Number($("guideY")&&$("guideY").value||80);
+  S.guideGap=Number($("guideGap")&&$("guideGap").value||17);
+  document.querySelectorAll(".skinWidgetGuide").forEach(g=>{
+    let idx=Number(g.dataset.guide||1)-1;
+    g.style.left=(S.guideStartX + idx*(170+S.guideGap))+"px";
+    g.style.top=S.guideY+"px";
+    g.style.height="600px";
+    g.style.width="170px";
+    g.classList.toggle("active", Number(g.dataset.guide) === Number(S.active));
+  });
+  if(S.skin){ cropSkinToPreview(S.active); }
+}
+function moveGuide(delta){
+  $("guideStartX").value=Number($("guideStartX").value||477)+delta;
+  applyGuide();
+}
+
+function loadExportImage(src){
+  return new Promise(resolve=>{
+    if(!src){ resolve(null); return; }
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = ()=>resolve(img);
+    img.onerror = ()=>resolve(null);
+    img.src = src;
+  });
+}
+async function exportSkinLayout(){
+  try{
+    const canvas = document.createElement("canvas");
+    canvas.width = 1920;
+    canvas.height = 700;
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0,0,1920,700);
+
+    const skinSrc = S.skin || ($("skinImg") && $("skinImg").src) || "";
+    if(skinSrc){
+      const skin = await loadExportImage(skinSrc);
+      if(skin) ctx.drawImage(skin, 0, 0, 1920, 700);
+    }
+
+    for(let i=0;i<5;i++){
+      const guideX = S.guideStartX + i * (170 + S.guideGap);
+      const guideY = S.guideY;
+      const widgetInfo = S.widgets[i];
+
+      if(widgetInfo && widgetInfo.img){
+        const widgetImg = await loadExportImage(widgetInfo.img);
+        if(widgetImg){
+          ctx.drawImage(widgetImg, guideX, guideY, 170, 600);
+        }
+      }
+
+      ctx.save();
+      const isActive = (i + 1) === Number(S.active);
+      ctx.fillStyle = isActive ? "rgba(37,99,235,0.12)" : "rgba(236,72,153,0.08)";
+      ctx.strokeStyle = isActive ? "rgba(37,99,235,0.95)" : "rgba(236,72,153,0.85)";
+      ctx.lineWidth = isActive ? 4 : 2;
+      ctx.setLineDash([10,6]);
+      ctx.fillRect(guideX, guideY, 170, 600);
+      ctx.strokeRect(guideX, guideY, 170, 600);
+      ctx.setLineDash([]);
+
+      const label = (i + 1) + "번";
+      ctx.font = "bold 24px Arial";
+      const padX = 16;
+      const pillW = ctx.measureText(label).width + 32;
+      const pillH = 38;
+      ctx.fillStyle = isActive ? "#2563eb" : "#ffffff";
+      ctx.strokeStyle = isActive ? "#2563eb" : "#f9a8d4";
+      roundRect(ctx, guideX + 8, guideY + 8, pillW, pillH, 18, true, true);
+      ctx.fillStyle = isActive ? "#ffffff" : "#be185d";
+      ctx.fillText(label, guideX + 8 + padX, guideY + 34);
+
+      ctx.restore();
+    }
+
+    const link = document.createElement("a");
+    link.href = canvas.toDataURL("image/png");
+    link.download = "skin_widget_layout_1920x700.png";
+    link.click();
+  }catch(err){
+    alert("이미지 저장에 실패했습니다. 외부 이미지 주소를 사용한 경우 파일첨부 방식으로 다시 시도해 주세요.");
+  }
+}
+function roundRect(ctx, x, y, w, h, r, fill, stroke){
+  if (w < 2 * r) r = w / 2;
+  if (h < 2 * r) r = h / 2;
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+  if(fill) ctx.fill();
+  if(stroke) ctx.stroke();
+}
+
+
+function defaultArea(n,href){return {id:uid(),alt:n+"번 링크",href:href||"#",...DEF};}
+function makeFive(){
+  S.widgets=[];
+  for(let i=1;i<=5;i++){
+    S.widgets.push({
+      id:i,
+      img:"",
+      link:"",
+      areas:[]
+    });
+  }
+  S.active=1;
+  S.selected=null;
+  renderAll();
+}
+
+function resetAllFiveAreas(){
+  S.widgets.forEach(w=>{
+    w.link = "";
+    w.areas = [];
+  });
+  S.active=1;
+  S.selected=null;
+  loadInputs();
+  renderAll();
+}
+
+function widget(){return S.widgets.find(w=>w.id==S.active)}
+function area(){let w=widget();return w?w.areas.find(a=>a.id==S.selected):null}
+function norm(a){let x1=Math.min(+a.x1,+a.x2),y1=Math.min(+a.y1,+a.y2),x2=Math.max(+a.x1,+a.x2),y2=Math.max(+a.y1,+a.y2);a.x1=Math.round(clamp(x1,0,170));a.y1=Math.round(clamp(y1,0,600));a.x2=Math.round(clamp(x2,0,170));a.y2=Math.round(clamp(y2,0,600));if(a.x2-a.x1<5)a.x2=clamp(a.x1+5,0,170);if(a.y2-a.y1<5)a.y2=clamp(a.y1+5,0,600);}
+function tabs(){let t=$("tabs"),s=$("activeSel");t.innerHTML="";s.innerHTML="";for(let i=1;i<=5;i++){let b=document.createElement("button");b.className="tab"+(i==S.active?" on":"");b.textContent=i+"번";b.onclick=()=>setActive(i);t.appendChild(b);let o=document.createElement("option");o.value=i;o.textContent=i+"번";s.appendChild(o);}s.value=S.active;}
+function forms(){let box=$("widgetForms");box.innerHTML="";S.widgets.forEach(w=>{let d=document.createElement("div");d.className="widgetbox"+(w.id==S.active?" on":"");d.innerHTML=`<b>${w.id}번 투명위젯</b><label>투명위젯 이미지주소</label><input class="wi" data-id="${w.id}" value="${esc(w.img)}" placeholder="https://postfiles.pstatic.net/..."><label>링크연결주소</label><input class="wl" data-id="${w.id}" value="${esc(w.link)}" placeholder="https://..."><p class="small">기본 coords="1,400,169,530"</p>`;d.onclick=e=>{if(e.target.tagName!="INPUT")setActive(w.id)};box.appendChild(d);});document.querySelectorAll(".wi").forEach(i=>i.oninput=()=>{let w=S.widgets.find(x=>x.id==i.dataset.id);w.img=i.value.trim();showImg();codes();});document.querySelectorAll(".wl").forEach(i=>i.oninput=()=>{let w=S.widgets.find(x=>x.id==i.dataset.id);w.link=i.value.trim();if(w.areas[0])w.areas[0].href=w.link||"#";if(w.id==S.active)loadInputs();renderAll();});}
+function showImg(){
+  let w=widget(),img=$("mainImg");
+  if(!w){img.src="";img.style.display="none";return;}
+
+  // 스킨 이미지가 있으면 선택한 위젯 위치를 170x600으로 잘라 오른쪽 미리보기에 표시
+  if(S.skin){
+    cropSkinToPreview(w.id);
+    return;
+  }
+
+  // 스킨 이미지가 없으면 기존 투명위젯 이미지 미리보기 사용
+  if(w.img){
+    img.src=w.img;
+    img.style.display="block";
+  }else{
+    img.src="";
+    img.style.display="none";
+  }
+}
+
+function cropSkinToPreview(widgetId){
+  const imgEl = $("skinImg");
+  const preview = $("mainImg");
+  if(!imgEl || !imgEl.src){
+    preview.src = "";
+    preview.style.display = "none";
+    return;
+  }
+
+  const guide = document.querySelector('.skinWidgetGuide[data-guide="'+widgetId+'"]');
+  const sx = guide ? Number(parseFloat(guide.style.left || "0")) : (Number($("guideStartX").value||477) + (Number(widgetId)-1)*(170+Number($("guideGap").value||17)));
+  const sy = guide ? Number(parseFloat(guide.style.top || "80")) : Number($("guideY").value||80);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 170;
+  canvas.height = 600;
+  const ctx = canvas.getContext("2d");
+
+  const doDraw = () => {
+    try{
+      ctx.clearRect(0,0,170,600);
+      ctx.drawImage(imgEl, sx, sy, 170, 600, 0, 0, 170, 600);
+      preview.src = canvas.toDataURL("image/png");
+      preview.style.display = "block";
+      $("status").textContent = widgetId + '번 위젯 위치를 오른쪽 미리보기에 가져왔습니다. coords="1,400,169,530" 영역을 수정하세요.';
+    }catch(e){
+      // 외부 이미지 CORS 문제 발생 시 기존 위젯 이미지로 대체
+      let w = widget();
+      if(w && w.img){
+        preview.src = w.img;
+        preview.style.display = "block";
+      }else{
+        preview.src = "";
+        preview.style.display = "none";
+      }
+      $("status").textContent = "외부 이미지 보안 제한으로 스킨 일부를 잘라올 수 없습니다. 파일첨부로 스킨을 넣으면 정상 작동합니다.";
+    }
+  };
+
+  if(imgEl.complete && imgEl.naturalWidth){
+    doDraw();
+  }else{
+    imgEl.onload = doDraw;
+  }
+}
+function renderAreas(){let l=$("layer"),w=widget();l.innerHTML="";if(!w)return;w.areas.forEach((a,i)=>{norm(a);let d=document.createElement("div");d.className="area"+(a.id==S.selected?" on":"");d.style.left=a.x1+"px";d.style.top=a.y1+"px";d.style.width=(a.x2-a.x1)+"px";d.style.height=(a.y2-a.y1)+"px";d.innerHTML=`<span>${esc(a.alt||"링크")}</span><div class="handle"></div>`;d.onmousedown=e=>{e.preventDefault();e.stopPropagation();S.selected=a.id;loadInputs();if(e.target.className=="handle"){S.resize={id:a.id}}else{let p=point(e);S.drag={id:a.id,ox:p.x-a.x1,oy:p.y-a.y1,w:a.x2-a.x1,h:a.y2-a.y1}};renderAll();};l.appendChild(d);});}
+function list(){let box=$("areaList"),w=widget();box.innerHTML="";if(!w||!w.areas.length){box.innerHTML='<p class="small">영역이 없습니다.</p>';return}w.areas.forEach((a,i)=>{let d=document.createElement("div");d.className="item"+(a.id==S.selected?" on":"");d.innerHTML=`<b>${i+1}. ${esc(a.alt)}</b><br><span class="small">coords="${a.x1},${a.y1},${a.x2},${a.y2}"</span><br><span class="small">${esc(a.href)}</span>`;d.onclick=()=>{S.selected=a.id;loadInputs();renderAll()};box.appendChild(d);});}
+function areaTag(a){return `<area shape="rect" alt="${esc(a.alt)}" title="${esc(a.alt)}" coords="${a.x1},${a.y1},${a.x2},${a.y2}" href="${esc(a.href||"#")}" target="_blank" />`;}
+function widgetCode(w){let name=($("mapName").value.trim()||"transparentWidget")+"_"+w.id;return `<img src="${esc(w.img||"투명위젯이미지주소")}" width="170" height="600" usemap="#${esc(name)}" border="0" />\n\n<map name="${esc(name)}" id="${esc(name)}">\n${w.areas.map(areaTag).join("\n")}\n</map>`;}
+function codes(){let w=widget();if(!w)return;$("activeCode").value=widgetCode(w);$("areaCode").value=w.areas.map(areaTag).join("\n");$("allCode").value=S.widgets.map(w=>`<!-- ${w.id}번 투명위젯 -->\n${widgetCode(w)}`).join("\n\n");let a=area();$("status").textContent=a?`선택 좌표 coords="${a.x1},${a.y1},${a.x2},${a.y2}"`:"오른쪽 미리보기에서 드래그하면 선택영역이 생성됩니다.";}
+function loadInputs(){
+  let a=area();
+  if(!a){
+    $("alt").value="";
+    $("href").value="";
+    $("x1").value=DEF.x1;
+    $("y1").value=DEF.y1;
+    $("x2").value=DEF.x2;
+    $("y2").value=DEF.y2;
+    $("w").value=DEF.x2-DEF.x1;
+    $("h").value=DEF.y2-DEF.y1;
+    return;
+  }
+  $("alt").value=a.alt||"";
+  $("href").value=a.href||"";
+  $("x1").value=a.x1;
+  $("y1").value=a.y1;
+  $("x2").value=a.x2;
+  $("y2").value=a.y2;
+  $("w").value=a.x2-a.x1;
+  $("h").value=a.y2-a.y1;
+}
+function update(){let a=area();if(!a)return;a.alt=$("alt").value.trim()||"링크 영역";a.href=$("href").value.trim()||"#";a.x1=+$("x1").value;a.y1=+$("y1").value;a.x2=+$("x2").value;a.y2=+$("y2").value;norm(a);let w=widget();if(w&&w.areas[0]&&w.areas[0].id==a.id)w.link=a.href;loadInputs();renderAll();}
+function renderAll(){tabs();forms();showImg();renderAreas();list();codes();}
+function setActive(id){S.active=+id;S.selected=null;loadInputs();renderAll();applyGuide();}
+function point(e){let r=$("stage").getBoundingClientRect(),z=+$("zoom").value;return {x:clamp((e.clientX-r.left)/z,0,170),y:clamp((e.clientY-r.top)/z,0,600)}}
+$("stage").onmousedown=e=>{if(e.target!=$("stage")&&e.target!=$("mainImg")&&e.target!=$("layer"))return;e.preventDefault();let p=point(e),w=widget(),a={id:uid(),alt:"새 링크 영역",href:"#",x1:Math.round(p.x),y1:Math.round(p.y),x2:Math.round(p.x+5),y2:Math.round(p.y+5)};w.areas.push(a);S.selected=a.id;S.drawing={sx:p.x,sy:p.y};loadInputs();renderAll();};
+document.onmousemove=e=>{if(!S.drawing&&!S.drag&&!S.resize)return;let p=point(e),a=area();if(!a)return;if(S.drawing){a.x1=Math.round(Math.min(S.drawing.sx,p.x));a.y1=Math.round(Math.min(S.drawing.sy,p.y));a.x2=Math.round(Math.max(S.drawing.sx,p.x));a.y2=Math.round(Math.max(S.drawing.sy,p.y));}if(S.drag){let x=clamp(p.x-S.drag.ox,0,170-S.drag.w),y=clamp(p.y-S.drag.oy,0,600-S.drag.h);a.x1=Math.round(x);a.y1=Math.round(y);a.x2=Math.round(x+S.drag.w);a.y2=Math.round(y+S.drag.h);}if(S.resize){a.x2=Math.round(clamp(p.x,a.x1+5,170));a.y2=Math.round(clamp(p.y,a.y1+5,600));}norm(a);loadInputs();renderAll();};
+document.onmouseup=()=>{S.drawing=null;S.drag=null;S.resize=null};
+$("activeSel").onchange=e=>setActive(e.target.value);
+$("zoom").onchange=()=>$("stage").style.transform=`scale(${$("zoom").value})`;
+$("mapName").oninput=codes;
+$("update").onclick=update;
+$("defaultCoord").onclick=()=>{let a=area();if(a){Object.assign(a,DEF);loadInputs();renderAll();}else{alert("먼저 오른쪽 미리보기에서 마우스로 영역을 드래그해서 만들어 주세요.");}};
+$("del").onclick=()=>{let w=widget();if(!w||!S.selected)return;w.areas=w.areas.filter(a=>a.id!=S.selected);S.selected=w.areas[0]?.id||null;loadInputs();renderAll();};
+$("applyCommon").onclick=()=>{let v=$("commonImg").value.trim();S.widgets.forEach(w=>w.img=v);renderAll();};
+$("makeFive").onclick=()=>{makeFive();let v=$("commonImg").value.trim();S.widgets.forEach(w=>w.img=v);setActive(1);renderAll();};
+$("resetFiveAreas").onclick=()=>{if(confirm("5개 투명위젯의 모든 선택영역을 비울까요?")) resetAllFiveAreas();};
+function copy(id){let t=$(id);t.select();document.execCommand("copy");alert("복사되었습니다.");}
+$("copyActive").onclick=()=>copy("activeCode");$("copyAll").onclick=()=>copy("allCode");
+$("save").onclick=()=>{let data={version:"transparent-widget-map-v5",skin:S.skin,guideStartX:Number($("guideStartX").value||477),guideY:Number($("guideY").value||80),guideGap:Number($("guideGap").value||17),widgets:S.widgets,active:S.active,selected:S.selected,mapName:$("mapName").value,commonImg:$("commonImg").value};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="transparent-widget-map-project.json";a.click();};
+$("loadBtn").onclick=()=>$("loadFile").click();
+$("loadFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{try{let d=JSON.parse(ev.target.result);S.widgets=d.widgets||[];if(S.widgets.length!=5)makeFive();S.active=d.active||1;S.selected=d.selected||S.widgets[0].areas[0].id;$("mapName").value=d.mapName||"transparentWidget";$("commonImg").value=d.commonImg||"";$("guideStartX").value=d.guideStartX||477;$("guideY").value=d.guideY||80;$("guideGap").value=d.guideGap||17;setSkin(d.skin||"");applyGuide();renderAll();}catch(err){alert("파일을 불러오지 못했습니다.");}};r.readAsText(f);};
+$("reset").onclick=()=>{if(confirm("초기화할까요?")){makeFive();$("commonImg").value="";$("mapName").value="transparentWidget";$("skinUrl").value="";$("skinUpload").value="";$("guideStartX").value=477;$("guideY").value=80;$("guideGap").value=17;setSkin("");applyGuide();setActive(1);renderAll();}};
+["alt","href","x1","y1","x2","y2"].forEach(id=>$(id).oninput=update);
+
+
+document.querySelectorAll(".skinWidgetGuide").forEach(g=>{
+  g.onclick=()=>{
+    setActive(Number(g.dataset.guide));
+    cropSkinToPreview(Number(g.dataset.guide));
+    document.querySelector(".editor")?.scrollIntoView({behavior:"smooth", block:"start"});
+  };
+});
+$("toggleSkinPreview").onclick=()=>{$("skinPreviewWrap").classList.toggle("compact");};
+$("saveSkinLayout").onclick=exportSkinLayout;
+$("applyGuidePos").onclick=applyGuide;
+$("moveLeft10").onclick=()=>moveGuide(-10);
+$("moveRight10").onclick=()=>moveGuide(10);
+["guideStartX","guideY","guideGap"].forEach(id=>$(id).oninput=applyGuide);
+$("skinUpload").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>setSkin(ev.target.result);r.readAsDataURL(f);};
+$("loadSkinUrl").onclick=()=>{let v=$("skinUrl").value.trim();if(!v){alert("스킨 이미지 주소를 입력해 주세요.");return;}setSkin(v);};
+$("clearSkin").onclick=()=>{setSkin("");$("skinUpload").value="";$("skinUrl").value="";};
+makeFive();
+loadInputs();
+applyGuide();
+</script>
+</body>
+</html>
